@@ -10,7 +10,9 @@
  *   action(oyun, ctx, oyuncuId, mesaj)    -> (isteğe bağlı) hata metni
  *   view(oyun, ctx, izleyenId)            -> o kişiye gösterilecek durum (gizli bilgiler süzülür)
  *   onLeave(oyun, ctx, oyuncuId)          -> 'continue' | 'abort'   (isteğe bağlı)
+ *   syncFor(oyun, izleyenId)              -> büyük veri, sadece isteyen kişiye (isteğe bağlı)
  *
+ * action `{ quiet: true }` döndürürse durum herkese yeniden yollanmaz (çizim gibi sık hamleler).
  * Oyun bitince modül `finished = true` ve `result = { winners: [...ids], text }` yazar.
  */
 
@@ -30,7 +32,12 @@ const CHAT_MAX_LEN = 200;        // bir sohbet mesajı en fazla bu kadar karakte
 const CHAT_GAP_MS = 600;         // aynı kişinin iki mesajı arasındaki en kısa süre
 const CHAT_HISTORY = 60;         // odada saklanan son mesaj sayısı
 
-const GAME_IDS = ['doldur-bul', 'amiral-batti', 'sayi-bulmaca', 'isim-sehir', 'tombala', 'casus', 'adam-asmaca'];
+const GAME_IDS = [
+  // Düellolar
+  'doldur-bul', 'amiral-batti', 'sayi-bulmaca', 'adam-asmaca', 'dort-baglanti', 'hedef-sayi',
+  // Grup oyunları
+  'isim-sehir', 'tombala', 'casus', 'tahmin', 'ciz-tahmin', 'kutu-kapmaca',
+];
 const GAMES = new Map(GAME_IDS.map((id) => [id, require(`./games/${id}`)]));
 
 const CATALOG = JSON.stringify(
@@ -213,6 +220,11 @@ function makeCtx(room) {
     isConnected(id) {
       return !!room.players.find((p) => p.id === id)?.connected;
     },
+    // Sadece bir oyuncuya giden efekt (ör. "çok yaklaştın" ipucu).
+    sendTo(id, payload) {
+      const p = room.players.find((x) => x.id === id);
+      if (p?.ws) send(p.ws, { ...payload, t: 'fx' });
+    },
   };
 }
 
@@ -294,7 +306,7 @@ function broadcast(room) {
 }
 
 function broadcastFx(room, fx) {
-  const s = JSON.stringify({ t: 'fx', ...fx });
+  const s = JSON.stringify({ ...fx, t: 'fx' });
   for (const p of room.players) send(p.ws, s);
   for (const ws of room.spectators) send(ws, s);
 }
@@ -441,9 +453,22 @@ const handlers = {
   act(ws, msg) {
     const c = ctxOf(ws);
     if (!c || c.room.phase !== 'game' || !c.room.game || c.room.game.finished) return;
-    const err = c.room.mod.action(c.room.game, c.room.ctx, c.p.id, msg);
-    if (typeof err === 'string') sendError(ws, err);
+    const res = c.room.mod.action(c.room.game, c.room.ctx, c.p.id, msg);
+    if (typeof res === 'string') sendError(ws, res);
+    if (res && res.quiet) return; // sık gelen hafif hamleler (çizim gibi) durumu yeniden yollamaz
     broadcast(c.room);
+  },
+
+  // Büyük veriyi (ör. tuvaldeki çizgiler) sadece isteyen kişiye yollar; izleyiciler de isteyebilir.
+  sync(ws) {
+    const room = ws.room;
+    if (!room || room.phase !== 'game' || !room.game || !room.mod.syncFor) return;
+    const vid = room.players.includes(ws.player) ? ws.player.id : null;
+    try {
+      send(ws, { ...room.mod.syncFor(room.game, vid), t: 'fx' });
+    } catch (err) {
+      console.error(`[${room.mod.id}] senkron hatası:`, err);
+    }
   },
 
   rematch(ws) {

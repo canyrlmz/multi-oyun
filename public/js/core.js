@@ -205,7 +205,8 @@
   const serverNow = () => Date.now() + clockOffset;
 
   const api = {
-    send: (a) => send({ t: 'act', ...a }),
+    send: (a) => send({ ...a, t: 'act' }), // mesaj türü her zaman en son: oyun alanları ezemez
+    sync: () => send({ t: 'sync' }),
     sfx,
     toast,
     bump,
@@ -570,22 +571,34 @@
     if (name) send({ t: 'join', code, name }, { queue: true });
   }
 
+  function gameCard(g) {
+    const mod = KK.games[g.id];
+    const players = g.players[0] === g.players[1] ? `${g.players[0]} kişi` : `${g.players[0]}–${g.players[1]} kişi`;
+    const card = h(
+      'div',
+      { class: 'game-card', role: 'button', tabindex: '0', style: `--accent:${mod?.accent || '#1d2230'};--accent-soft:${mod?.accentSoft || '#f1ece2'}` },
+      h('div', { class: 'art', html: mod?.icon || '' }),
+      h('div', null, h('h3', { text: g.name }), h('p', { text: g.tagline })),
+      h('div', { class: 'card-meta' }, tag(players), tag(g.minutes), h('span', { class: 'go', text: 'Oda kur →' })),
+    );
+    card.addEventListener('click', () => createRoom(g.id));
+    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); createRoom(g.id); } });
+    return card;
+  }
+
   function renderHome() {
-    const grid = $('gameGrid');
-    grid.innerHTML = '';
-    for (const g of catalog) {
-      const mod = KK.games[g.id];
-      const players = g.players[0] === g.players[1] ? `${g.players[0]} kişi` : `${g.players[0]}–${g.players[1]} kişi`;
-      const card = h(
-        'div',
-        { class: 'game-card', role: 'button', tabindex: '0', style: `--accent:${mod?.accent || '#1d2230'};--accent-soft:${mod?.accentSoft || '#f1ece2'}` },
-        h('div', { class: 'art', html: mod?.icon || '' }),
-        h('div', null, h('h3', { text: g.name }), h('p', { text: g.tagline })),
-        h('div', { class: 'card-meta' }, tag(players), tag(g.minutes), h('span', { class: 'go', text: 'Oda kur →' })),
-      );
-      card.addEventListener('click', () => createRoom(g.id));
-      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); createRoom(g.id); } });
-      grid.append(card);
+    const box = $('gameSections');
+    box.innerHTML = '';
+    const groups = [
+      { title: 'İki kişilik düellolar', test: (g) => g.players[1] === 2 },
+      { title: 'Grup oyunları', test: (g) => g.players[1] > 2 },
+    ];
+    for (const group of groups) {
+      const games = catalog.filter(group.test);
+      if (!games.length) continue;
+      box.append(h('section', null,
+        h('h2', { class: 'section-title', text: `${group.title} · ${games.length}` }),
+        h('div', { class: 'game-grid' }, ...games.map(gameCard))));
     }
   }
 

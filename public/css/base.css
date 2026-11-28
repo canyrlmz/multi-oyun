@@ -182,6 +182,7 @@ a { color: inherit; }
   margin-top: -12px;
 }
 .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 12px; }
+.game-sections { display: grid; gap: 30px; }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
 .game-card {
   --accent: var(--ink);

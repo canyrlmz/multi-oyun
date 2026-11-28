@@ -1,0 +1,76 @@
+/* Dört Bağlantı */
+.g-dort-baglanti .c4-wrap { max-width: 620px; margin: 0 auto; display: grid; gap: 16px; }
+
+.g-dort-baglanti .c4-clocks { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.g-dort-baglanti .c4-clock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.g-dort-baglanti .c4-clock.right { justify-content: flex-end; text-align: right; }
+.g-dort-baglanti .c4-clock b { display: block; font-size: 14px; }
+.g-dort-baglanti .c4-time { font-family: var(--mono); font-size: 26px; font-weight: 800; color: var(--muted); }
+.g-dort-baglanti .c4-clock.active { border-color: var(--ink); transform: translateY(-2px); }
+.g-dort-baglanti .c4-clock.active .c4-time { color: var(--ink); }
+.g-dort-baglanti .c4-clock.low .c4-time { color: var(--red); }
+.g-dort-baglanti .c4-clock.low { border-color: var(--red); }
+.g-dort-baglanti .c4-vs { font-weight: 800; color: var(--muted); }
+.g-dort-baglanti .c4-clock > .c4-disc { width: 30px; height: 30px; flex: none; }
+
+/* Tahta */
+.g-dort-baglanti .c4-frame {
+  position: relative;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #3557d6, #2442b3);
+  box-shadow: 0 8px 0 #1a2f80, var(--shadow);
+}
+.g-dort-baglanti .c4-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.g-dort-baglanti .c4-cell {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #172a75;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+}
+.g-dort-baglanti .c4-disc {
+  position: relative;
+  display: block;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+}
+.g-dort-baglanti .c4-disc.fall { z-index: 2; }
+.g-dort-baglanti .c4-disc.d1 { background: radial-gradient(circle at 35% 30%, #ff8a7a, #d4433a 55%, #9e2a23); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2); }
+.g-dort-baglanti .c4-disc.d2 { background: radial-gradient(circle at 35% 30%, #fff1a8, #ffd43b 55%, #c99a00); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); }
+.g-dort-baglanti .c4-disc.ghost { opacity: 0.35; }
+.g-dort-baglanti .c4-disc.fall { animation: c4-fall 0.38s cubic-bezier(0.5, 0, 0.75, 0.2) both, c4-bounce 0.18s ease-out 0.38s; }
+@keyframes c4-fall { from { transform: translateY(var(--fall, -300%)); } to { transform: translateY(0); } }
+@keyframes c4-bounce { 50% { transform: translateY(-6%); } }
+.g-dort-baglanti .c4-cell.last { box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 255, 255, 0.55); }
+.g-dort-baglanti .c4-cell.win { box-shadow: 0 0 0 4px #fff, 0 0 18px 4px rgba(255, 255, 255, 0.8); animation: c4-win 0.8s ease-in-out infinite alternate; }
+@keyframes c4-win { to { box-shadow: 0 0 0 4px var(--marker), 0 0 22px 6px rgba(255, 212, 59, 0.9); } }
+
+/* Sütun tıklama alanları */
+.g-dort-baglanti .c4-hits { position: absolute; inset: 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.g-dort-baglanti .c4-hit { border: 0; background: transparent; border-radius: 999px; cursor: pointer; padding: 0; }
+.g-dort-baglanti .c4-hit:disabled { cursor: default; }
+.g-dort-baglanti .c4-hit.hover { background: rgba(255, 255, 255, 0.1); }
+
+.g-dort-baglanti .c4-hint { text-align: center; font-weight: 700; color: var(--muted); min-height: 22px; }
+.g-dort-baglanti .c4-hint.mine { color: var(--ink); }
+
+@media (max-width: 520px) {
+  .g-dort-baglanti .c4-grid, .g-dort-baglanti .c4-hits { gap: 5px; }
+  .g-dort-baglanti .c4-frame { padding: 8px; }
+  .g-dort-baglanti .c4-hits { inset: 8px; }
+  .g-dort-baglanti .c4-time { font-size: 20px; }
+  .g-dort-baglanti .c4-clock { padding: 8px 10px; gap: 8px; }
+}

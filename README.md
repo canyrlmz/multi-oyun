@@ -13,6 +13,11 @@ Arkadaşlarla tarayıcıda oynanan kâğıt-kalem oyunları. Üyelik yok, indirm
 | **Tombala** | 2–30 | Klasik 3 satırlık kart. Torbadan sayı çekilir; 1. Çinko, 2. Çinko ve Tombala. **Elle** modunda sayıları kendin kapatıp “Çinko!” dersin (yanlış alarm 5 sn ceza), **Otomatik** modda her şey kendiliğinden olur. Aynı sayıyla bitirenler ödülü paylaşır. |
 | **Casus Kim?** | 3–10 | Herkes mekânı ve rolünü görür, casus görmez. Sorularla casusu bul: suçlama + oybirliği, ya da süre sonunda son oylama. Casus mekânı tahmin ederek kazanabilir. 30 Türkiye'ye özel mekân. |
 | **Adam Asmaca Düellosu** | 2 | Birbirinize kelime yazar (ipucuyla ya da rastgele), aynı anda çözersiniz. 7 yanlışta asılırsın, yanlış kelime tahmini 2 hak götürür. İlk 2 (ya da 3) turu alan kazanır. |
+| **Dört Bağlantı** | 2 | 7×6 tahta, 4'lüyü ilk yapan kazanır. **Satranç saati**: herkesin toplam süresi var, sadece kendi sırasında akar; istenirse hamle başına +2/+5 sn. |
+| **Kutu Kapmaca** | 2–4 | Noktaları birleştir; kutunun 4. kenarını çizen kutuyu alır ve tekrar oynar. 4×4–6×6 tahta, hamle süresi dolarsa rastgele çizgi çekilir. |
+| **Hedef Sayı** | 1–8 | 6 sayı ve bir hedef; kartları birleştirerek (+ − × ÷) hedefe en yakın sonucu bul. Tam isabet 10 (+2 ilk bulana). Tek başına da oynanır. |
+| **Tahmin Yarışması** | 1–10 | “Ağrı Dağı kaç metre?” gibi 70+ sayısal soru; en yakın tahmin 3 puan, tam bilen +2. Tek başına da oynanır. |
+| **Çiz-Tahmin** | 2–10 | Biri çizer, diğerleri yazarak tahmin eder. 180+ Türkçe kelime, zamanla açılan harf ipuçları, “çok yaklaştın” uyarısı, erken bilen daha çok puan alır. |
 
 Ortak özellikler: 6 haneli oda kodu ve davet linki, sayfa yenilenince kaldığın yerden devam, izleyici modu (oda doluysa ya da oyun sürüyorsa), rövanş, oda sahibinin lobide ayar değiştirmesi, **oda sohbeti** (sağ alttaki baloncuk), ses aç/kapat, telefonda çalışan düzen.
 
