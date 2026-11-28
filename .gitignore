@@ -1,0 +1,16 @@
+# Bağımlılıklar (npm install ile geri gelir)
+node_modules/
+
+# Kayıtlar
+*.log
+npm-debug.log*
+
+# Gizli ayarlar ve kişisel dosyalar
+.env
+.env.*
+.claude/settings.local.json
+
+# İşletim sistemi çöpleri
+.DS_Store
+Thumbs.db
+desktop.ini

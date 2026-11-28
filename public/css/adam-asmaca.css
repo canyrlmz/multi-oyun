@@ -1,0 +1,154 @@
+/* Adam Asmaca Düellosu */
+.g-adam-asmaca {
+  --aa: #3c7d2f;
+  --aa-soft: #e4f2df;
+}
+.g-adam-asmaca .aa-wrap { max-width: 1100px; margin: 0 auto; display: grid; gap: 18px; }
+
+/* Skor çubuğu */
+.g-adam-asmaca .aa-score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 12px 20px; }
+.g-adam-asmaca .aa-pl { display: flex; align-items: center; gap: 12px; font-weight: 700; min-width: 0; }
+.g-adam-asmaca .aa-pl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-adam-asmaca .aa-pl.right { justify-content: flex-end; }
+.g-adam-asmaca .aa-pl b {
+  min-width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 24px;
+  font-family: var(--display);
+}
+.g-adam-asmaca .aa-mid { text-align: center; display: grid; }
+.g-adam-asmaca .aa-mid small { color: var(--muted); font-size: 12px; }
+
+/* Kelime yazma */
+.g-adam-asmaca .aa-word { max-width: 520px; width: 100%; margin: 0 auto; padding: 24px; display: grid; gap: 14px; }
+.g-adam-asmaca .aa-word h3 { font-size: 24px; font-weight: 850; }
+.g-adam-asmaca .aa-input { font-family: var(--mono); font-size: 22px; letter-spacing: 0.12em; font-weight: 800; }
+.g-adam-asmaca .aa-input.bad { border-color: var(--red); background: var(--red-soft); }
+.g-adam-asmaca .aa-row { display: flex; gap: 8px; }
+.g-adam-asmaca .aa-row .btn { flex: 1; }
+.g-adam-asmaca .aa-mine {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--aa-soft);
+  border: 1px solid #b9dcae;
+  text-align: center;
+}
+.g-adam-asmaca .aa-mine b { font-family: var(--mono); font-size: 28px; letter-spacing: 0.15em; color: var(--aa); }
+.g-adam-asmaca .aa-ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.g-adam-asmaca .aa-ready li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+}
+.g-adam-asmaca .aa-ready li.ready { border-color: var(--green-line); background: var(--green-soft); color: var(--green); font-weight: 650; }
+
+/* Yarış */
+.g-adam-asmaca .aa-race { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.g-adam-asmaca .aa-side { padding: 18px; display: grid; gap: 14px; }
+.g-adam-asmaca .aa-side.theirs { background: #fbf9f4; }
+.g-adam-asmaca .aa-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.g-adam-asmaca .aa-head h3 { font-size: 18px; font-weight: 850; margin-top: 2px; }
+.g-adam-asmaca .aa-hint {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--marker-soft);
+  border: 1px solid var(--marker-line);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.g-adam-asmaca .aa-play { display: flex; align-items: center; gap: 18px; }
+.g-adam-asmaca .aa-play > div:first-child { flex: none; width: 110px; }
+.g-adam-asmaca .theirs .aa-play > div:first-child { width: 84px; }
+
+.g-adam-asmaca .aa-man { width: 100%; height: auto; display: block; }
+.g-adam-asmaca .aa-man .g { stroke: #8a6d4b; stroke-width: 5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.g-adam-asmaca .aa-man [data-p] { stroke: var(--ink); stroke-width: 4.5; fill: none; stroke-linecap: round; opacity: 0; transition: opacity 0.25s; }
+.g-adam-asmaca .aa-man [data-p].on { opacity: 1; }
+.g-adam-asmaca .dead .aa-man [data-p] { stroke: var(--red); }
+
+.g-adam-asmaca .aa-tiles { display: flex; flex-wrap: wrap; gap: 10px 16px; align-content: center; }
+.g-adam-asmaca .aa-w { display: inline-flex; gap: 5px; }
+.g-adam-asmaca .aa-tile {
+  width: 34px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 850;
+  border-bottom: 3px solid var(--ink);
+  background: #fff;
+  border-radius: 6px 6px 0 0;
+  animation: aa-flip 0.25s ease-out;
+}
+.g-adam-asmaca .aa-tile.blank { animation: none; background: #faf6ee; }
+.g-adam-asmaca .aa-tile.missed { color: var(--red); background: var(--red-soft); }
+.g-adam-asmaca .aa-tile.found { background: var(--red-soft); color: var(--red-deep); border-color: var(--red); }
+.g-adam-asmaca .aa-tile.hidden-l { color: #b8af9e; background: #faf6ee; }
+.g-adam-asmaca .theirs .aa-tile { width: 26px; height: 34px; font-size: 17px; }
+@keyframes aa-flip { from { transform: rotateX(90deg); } }
+.g-adam-asmaca .aa-lives { font-size: 14px; font-weight: 700; color: var(--red); letter-spacing: 0.05em; }
+
+/* Klavye */
+.g-adam-asmaca .aa-keys { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.g-adam-asmaca .aa-key {
+  height: 42px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.06s, background 0.12s;
+}
+.g-adam-asmaca .aa-key:hover:not(:disabled) { background: var(--aa-soft); border-color: var(--aa); }
+.g-adam-asmaca .aa-key:active:not(:disabled) { transform: scale(0.93); }
+.g-adam-asmaca .aa-key:disabled { cursor: default; }
+.g-adam-asmaca .aa-key.hit { background: var(--aa); border-color: var(--aa); color: #fff; }
+.g-adam-asmaca .aa-key.miss { background: #efe9dd; color: #b8af9e; text-decoration: line-through 2px var(--red); }
+.g-adam-asmaca .aa-solve { display: flex; gap: 8px; }
+.g-adam-asmaca .aa-solve .input { font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Rakibin kullandığı harfler */
+.g-adam-asmaca .aa-used { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.g-adam-asmaca .aa-used span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.g-adam-asmaca .aa-used span.hit { background: var(--aa); color: #fff; }
+.g-adam-asmaca .aa-used span.miss { background: #efe9dd; color: #a39b8c; }
+.g-adam-asmaca .aa-used small { width: 100%; margin-top: 4px; }
+
+/* Tur sonucu */
+.g-adam-asmaca .aa-result { padding: 16px 20px; display: grid; gap: 6px; border: 2px solid var(--ink); }
+.g-adam-asmaca .aa-result.win { border-color: var(--aa); background: var(--aa-soft); }
+.g-adam-asmaca .aa-result h3 { font-size: 20px; font-weight: 850; }
+
+@media (max-width: 860px) {
+  .g-adam-asmaca .aa-race { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .g-adam-asmaca .aa-keys { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .g-adam-asmaca .aa-play { flex-direction: column; }
+  .g-adam-asmaca .aa-tile { width: 28px; height: 36px; font-size: 18px; }
+  .g-adam-asmaca .aa-score { padding: 10px 12px; }
+}

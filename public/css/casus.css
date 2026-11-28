@@ -1,0 +1,139 @@
+/* Casus Kim? */
+.g-casus {
+  --cs: #7a4fd0;
+  --cs-deep: #4f2f99;
+  --cs-soft: #eee7fb;
+}
+.g-casus .cs-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 22px;
+  align-items: start;
+}
+.g-casus .cs-main { display: grid; gap: 18px; }
+
+/* Rol kartı */
+.g-casus .cs-card {
+  position: relative;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #fff 0%, var(--cs-soft) 100%);
+  border: 2px solid var(--cs);
+  box-shadow: 0 6px 0 var(--cs-deep);
+  overflow: hidden;
+}
+.g-casus .cs-card.spy { background: linear-gradient(135deg, #2a2340 0%, #1d2230 100%); border-color: #000; color: #fff; }
+.g-casus .cs-card.spy .eyebrow, .g-casus .cs-card.spy p { color: #cfc6e6; }
+.g-casus .cs-face { display: flex; align-items: center; gap: 18px; }
+.g-casus .cs-icon { font-size: 52px; line-height: 1; flex: none; }
+.g-casus .cs-face h2 { font-size: 34px; font-weight: 900; margin: 2px 0 6px; }
+.g-casus .cs-face p { line-height: 1.5; color: var(--ink-2); }
+.g-casus .cs-hide { position: absolute; top: 12px; right: 12px; }
+.g-casus .cs-card.spy .cs-hide { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+.g-casus .cs-card.hidden-card .cs-face { filter: blur(14px); user-select: none; cursor: pointer; }
+.g-casus .cs-card.hidden-card::after {
+  content: 'Kart gizli · göstermek için tıkla';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--ink);
+  pointer-events: none;
+}
+.g-casus .cs-card.spy.hidden-card::after { color: #fff; }
+
+/* Eylem paneli */
+.g-casus .cs-panel { padding: 18px 20px; display: grid; gap: 12px; }
+.g-casus .cs-panel h3 { font-size: 20px; font-weight: 850; line-height: 1.3; }
+.g-casus .cs-panel.alert { border: 2px solid var(--red); background: #fffaf9; }
+.g-casus .cs-panel.townwin { border: 2px solid var(--green); background: #f6fcf9; }
+.g-casus .cs-panel.spywin { border: 2px solid var(--cs); background: #faf7ff; }
+.g-casus .cs-lead { font-size: 15px; }
+.g-casus .cs-big { font-size: 17px; font-weight: 750; text-align: center; padding: 8px 0; }
+.g-casus .cs-spybox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #1d2230;
+  color: #fff;
+}
+.g-casus .cs-spybox .muted { color: #b9b4c8; }
+.g-casus .cs-people { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-casus .cs-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.g-casus .cs-person .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.g-casus .cs-person:hover:not(:disabled) { border-color: var(--c); }
+.g-casus .cs-person.sel { background: var(--c); border-color: var(--c); color: #fff; }
+.g-casus .cs-person.sel .dot { background: #fff; }
+.g-casus .cs-person:disabled { opacity: 0.5; cursor: not-allowed; }
+.g-casus .cs-votes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-casus .cs-votes .btn { padding: 14px; font-size: 16px; }
+.g-casus .cs-result-title { font-size: 26px !important; }
+.g-casus .cs-reveal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-casus .cs-reveal div { padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: grid; gap: 2px; }
+.g-casus .cs-reveal small { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.g-casus .cs-reveal b { font-size: 20px; }
+
+/* Mekân listesi */
+.g-casus .cs-locs { padding: 16px 18px; }
+.g-casus .cs-loc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.g-casus .cs-loc {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  font-weight: 650;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.g-casus .cs-loc:hover { border-color: var(--cs); }
+.g-casus .cs-loc.struck { color: #b8af9e; text-decoration: line-through 2px var(--red); background: #f6f1e6; }
+.g-casus .cs-loc-grid.guessing .cs-loc { border-color: var(--cs); }
+.g-casus .cs-loc.sel { background: var(--cs); border-color: var(--cs); color: #fff; text-decoration: none; }
+.g-casus .cs-loc.real { background: var(--marker); border-color: #c99a00; color: var(--ink); text-decoration: none; }
+
+/* Puanlar */
+.g-casus .cs-side { padding: 18px; display: grid; gap: 12px; position: sticky; top: 74px; }
+.g-casus .cs-scores { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.g-casus .cs-scores li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.g-casus .cs-scores .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.g-casus .cs-scores .nm { flex: 1; min-width: 0; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-casus .cs-scores b { font-size: 16px; }
+.g-casus .cs-scores li.me { border-color: var(--marker-line); background: var(--marker-soft); }
+.g-casus .cs-scores li.left { opacity: 0.45; }
+.g-casus .cs-tip { line-height: 1.45; }
+
+@media (max-width: 960px) {
+  .g-casus .cs-wrap { grid-template-columns: 1fr; }
+  .g-casus .cs-side { position: static; }
+}
+@media (max-width: 560px) {
+  .g-casus .cs-card { padding: 18px; }
+  .g-casus .cs-face h2 { font-size: 26px; }
+  .g-casus .cs-icon { font-size: 40px; }
+  .g-casus .cs-hide { position: static; margin-top: 10px; }
+}

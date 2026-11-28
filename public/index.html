@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kâğıt Kalem · arkadaşlarınla oyna</title>
+  <meta name="description" content="Arkadaşlarınla tarayıcıda oynayacağın kâğıt-kalem oyunları. Üyelik yok, indirme yok.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%231d2230'/%3E%3Cpath d='M9 23 21 11l3 3-12 12H9z' fill='%23ffd43b'/%3E%3Cpath d='M21 11l2-2 3 3-2 2z' fill='%23d4433a'/%3E%3Cpath d='M7 8h10M7 12h7' stroke='%23fffdf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/doldur-bul.css">
+  <link rel="stylesheet" href="css/amiral-batti.css">
+  <link rel="stylesheet" href="css/sayi-bulmaca.css">
+  <link rel="stylesheet" href="css/isim-sehir.css">
+  <link rel="stylesheet" href="css/tombala.css">
+  <link rel="stylesheet" href="css/casus.css">
+  <link rel="stylesheet" href="css/adam-asmaca.css">
+</head>
+<body>
+
+  <!-- ================= Ana sayfa ================= -->
+  <main id="home" class="home">
+    <header class="site-head">
+      <div class="logo-row">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#1d2230"/><path d="M9 23 21 11l3 3-12 12H9z" fill="#ffd43b"/><path d="M21 11l2-2 3 3-2 2z" fill="#d4433a"/><path d="M7 8h10M7 12h7" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/></svg>
+        <h1>Kâğıt Kalem</h1>
+      </div>
+      <p class="lead">Defter arkasında oynadığımız oyunlar, şimdi arkadaşlarınla tarayıcıda. <span class="marker">Üyelik yok, indirme yok.</span> Oyununu seç, oda kur, linki gönder.</p>
+    </header>
+
+    <section class="home-bar">
+      <label class="field">
+        <span>Adın</span>
+        <input id="nameInput" class="input" maxlength="16" autocomplete="nickname" placeholder="ör. Çağrı">
+      </label>
+      <div class="field join-field">
+        <span>Oda koduyla katıl</span>
+        <div class="join-row">
+          <input id="codeInput" class="input code-input" maxlength="6" placeholder="KOD" autocomplete="off" spellcheck="false">
+          <button id="joinBtn" class="btn" type="button">Katıl</button>
+        </div>
+      </div>
+    </section>
+    <div id="inviteNote" class="invite-note" hidden>Seni <b id="inviteCode" class="mono"></b> odasına davet ettiler. Adını yaz ve <b>Katıl</b>'a bas.</div>
+
+    <section>
+      <h2 class="section-title">Oyunlar</h2>
+      <div id="gameGrid" class="game-grid"></div>
+    </section>
+
+    <footer class="site-foot muted small">Kâğıt Kalem · arkadaşlarla oynamak için yapıldı</footer>
+  </main>
+
+  <!-- ================= Oda ================= -->
+  <div id="room" hidden>
+    <header class="topbar">
+      <div class="tb-left">
+        <a id="brandLink" class="brand" href="/" title="Ana sayfa">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#1d2230"/><path d="M9 23 21 11l3 3-12 12H9z" fill="#ffd43b"/><path d="M21 11l2-2 3 3-2 2z" fill="#d4433a"/><path d="M7 8h10M7 12h7" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Kâğıt Kalem</span>
+        </a>
+        <span id="gameChip" class="chip game"></span>
+        <button id="codeChip" class="chip code" type="button" title="Davet linkini kopyala">······</button>
+      </div>
+      <div id="statusText" class="status">Bağlanıyor…</div>
+      <div class="tb-right">
+        <div id="timer" class="timer" hidden><small id="timerLabel">Süre</small><b id="timerText">0.0s</b><i id="timerBar"></i></div>
+        <button id="muteBtn" class="icon-btn" type="button" title="Sesi aç / kapat">
+          <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        </button>
+        <button id="leaveBtn" class="btn ghost small" type="button">Çık</button>
+      </div>
+    </header>
+
+    <!-- Lobi -->
+    <section id="lobby" class="lobby" hidden>
+      <div class="lobby-card">
+        <div class="lobby-main">
+          <div class="lobby-title">
+            <div id="lobbyArt" class="art"></div>
+            <div>
+              <span class="eyebrow">Lobi</span>
+              <h2 id="lobbyGameName"></h2>
+              <p id="lobbyTagline" class="muted"></p>
+            </div>
+          </div>
+          <div class="invite">
+            <div>
+              <span class="eyebrow">Oda kodu</span>
+              <div id="lobbyCode" class="lobby-code mono">······</div>
+            </div>
+            <button id="copyLinkBtn" class="btn small" type="button">Davet linkini kopyala</button>
+          </div>
+          <div>
+            <h4 class="sub">Oyuncular <small id="seatCount" class="muted"></small></h4>
+            <ul id="seats" class="seats"></ul>
+            <button id="sitBtn" class="btn" type="button" hidden>Oyuncu olarak katıl</button>
+          </div>
+          <div id="settingsBox" class="settings"></div>
+          <button id="startBtn" class="btn primary big" type="button">Oyunu başlat</button>
+          <p id="lobbyNote" class="muted small center-text"></p>
+        </div>
+        <aside class="lobby-side">
+          <h4 class="sub">Nasıl oynanır?</h4>
+          <ol id="howTo" class="howto-list"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Oyun sahnesi -->
+    <section id="stage" hidden>
+      <div id="endPanel" class="end-panel" hidden>
+        <div id="endTrophy" class="trophy">🏆</div>
+        <div class="end-text">
+          <h2 id="endTitle">Kazandın!</h2>
+          <p id="endText" class="muted"></p>
+        </div>
+        <div class="end-actions">
+          <button id="rematchBtn" class="btn primary" type="button">Rövanş</button>
+          <button id="toLobbyBtn" class="btn ghost" type="button">Lobiye dön</button>
+        </div>
+      </div>
+      <div id="gameRoot" class="game-root"></div>
+    </section>
+
+    <button id="chatBtn" class="chat-btn" type="button" title="Sohbet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>
+      <span id="chatBadge" class="chat-badge" hidden>0</span>
+    </button>
+    <aside id="chat" class="chat" hidden>
+      <header class="chat-head"><b>Sohbet</b><button id="chatClose" class="icon-btn" type="button" title="Kapat">×</button></header>
+      <ol id="chatList" class="chat-list"></ol>
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <input id="chatInput" class="input" maxlength="200" placeholder="Bir şey yaz…">
+        <button class="btn primary small" type="submit">Gönder</button>
+      </form>
+    </aside>
+
+    <div id="countdown" class="countdown" hidden>
+      <div id="countdownNum" class="count-num">3</div>
+      <p id="countdownText" class="count-text"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="conn" class="conn" hidden>Bağlantı koptu, yeniden bağlanılıyor…</div>
+
+  <script src="js/core.js"></script>
+  <script src="js/games/doldur-bul.js"></script>
+  <script src="js/games/amiral-batti.js"></script>
+  <script src="js/games/sayi-bulmaca.js"></script>
+  <script src="js/games/isim-sehir.js"></script>
+  <script src="js/games/tombala.js"></script>
+  <script src="js/games/casus.js"></script>
+  <script src="js/games/adam-asmaca.js"></script>
+</body>
+</html>

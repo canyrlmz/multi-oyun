@@ -1,0 +1,217 @@
+/* Doldur & Bul */
+.g-doldur-bul {
+  --x-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.g-doldur-bul .db-arena {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 470px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* Kâğıtlar */
+.g-doldur-bul .db-paper {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.g-doldur-bul .db-paper::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: -1px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+}
+.g-doldur-bul .db-paper.me { --accent: var(--blue); --accent-soft: var(--blue-soft); --accent-deep: var(--blue-deep); }
+.g-doldur-bul .db-paper.opp { --accent: var(--red); --accent-soft: var(--red-soft); --accent-deep: var(--red-deep); }
+.g-doldur-bul .db-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.g-doldur-bul .db-head .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.g-doldur-bul .db-head h2 { font-size: 14px; font-weight: 750; }
+.g-doldur-bul .db-head .who { font-size: 12.5px; color: var(--muted); }
+.g-doldur-bul .db-head .count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+.g-doldur-bul .db-head .count b { color: var(--accent-deep); font-size: 15px; }
+.g-doldur-bul .db-progress { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 12px; }
+.g-doldur-bul .db-progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s ease; }
+
+.g-doldur-bul .db-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.g-doldur-bul .db-cell { position: relative; aspect-ratio: 1; border-radius: 4px; border: 1.5px solid #e2dac8; background: #fffefa; }
+.g-doldur-bul .db-cell.on {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  transform: rotate(var(--r, 0deg));
+  animation: db-stamp 0.2s ease-out;
+}
+.g-doldur-bul .db-cell.on::after { content: ''; position: absolute; inset: 22%; background: var(--x-mark) center / contain no-repeat; }
+@keyframes db-stamp {
+  from { transform: scale(1.35) rotate(var(--r, 0deg)); opacity: 0.4; }
+  to { transform: scale(1) rotate(var(--r, 0deg)); opacity: 1; }
+}
+.g-doldur-bul .db-board.active { box-shadow: 0 0 0 3px var(--accent), 0 0 0 8px var(--accent-soft); }
+.g-doldur-bul .db-board.active .db-cell:not(.on) { cursor: pointer; }
+.g-doldur-bul .db-board.active .db-cell:not(.on):hover { background: var(--accent-soft); border-color: var(--accent); }
+.g-doldur-bul .db-hint { min-height: 20px; margin-top: 10px; font-size: 13px; font-weight: 650; color: var(--accent-deep); text-align: center; }
+
+/* Orta panel */
+.g-doldur-bul .db-center { padding: 20px; min-height: 320px; border-radius: 20px; }
+.g-doldur-bul .db-view { display: grid; gap: 16px; animation: fadeUp 0.25s ease; }
+.g-doldur-bul .db-view h3 { font-size: 22px; font-weight: 800; }
+.g-doldur-bul .db-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid;
+  font-size: 14px;
+}
+.g-doldur-bul .db-result.ok { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
+.g-doldur-bul .db-result.late { background: var(--marker-soft); border-color: var(--marker-line); color: #7a5b00; }
+.g-doldur-bul .db-prep-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.g-doldur-bul .db-prep-head h3 { margin-top: 4px; }
+.g-doldur-bul .db-ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.g-doldur-bul .db-ready li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+  min-width: 150px;
+}
+.g-doldur-bul .db-ready li .st { color: var(--muted); }
+.g-doldur-bul .db-ready li.ready { border-color: var(--green-line); background: var(--green-soft); }
+.g-doldur-bul .db-ready li.ready .st { color: var(--green); font-weight: 700; }
+.g-doldur-bul .db-pick-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.g-doldur-bul .db-pick-label { font-weight: 700; }
+.g-doldur-bul .db-pick-val { display: inline-block; min-width: 2.2ch; text-align: center; font-size: 22px; font-weight: 850; }
+
+.g-doldur-bul .db-numgrid { display: grid; grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr)); gap: 6px; }
+.g-doldur-bul .db-num {
+  position: relative;
+  aspect-ratio: 1.2;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  border-radius: 9px;
+  font-weight: 750;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 0.06s, background 0.12s, border-color 0.12s, opacity 0.2s;
+}
+.g-doldur-bul .db-numgrid[data-max="100"] { gap: 5px; }
+.g-doldur-bul .db-numgrid[data-max="100"] .db-num { font-size: 13px; border-radius: 7px; aspect-ratio: 1.1; }
+.g-doldur-bul .db-num:hover:not(:disabled) { background: var(--marker-soft); border-color: #e2bf3c; }
+.g-doldur-bul .db-num:active:not(:disabled) { transform: scale(0.93); }
+.g-doldur-bul .db-num:disabled { cursor: default; }
+.g-doldur-bul .db-num.sel { background: var(--marker); border-color: #c99a00; box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.4); }
+.g-doldur-bul .db-num.used { background: transparent; border-style: dashed; color: #b8af9e; text-decoration: line-through 2px var(--red); }
+.g-doldur-bul .db-num.miss { background: #efe9dd; border-color: #e2dac8; color: #a9a091; }
+.g-doldur-bul .db-num.miss::after { position: absolute; top: 1px; right: 4px; font-size: 11px; font-weight: 800; }
+.g-doldur-bul .db-num.miss.up::after { content: '↑'; color: var(--green); }
+.g-doldur-bul .db-num.miss.down::after { content: '↓'; color: var(--red); }
+.g-doldur-bul .db-num.out { opacity: 0.28; }
+.g-doldur-bul .db-num.pending { background: var(--blue-soft); border-color: var(--blue); }
+
+.g-doldur-bul .db-wait {
+  text-align: center;
+  padding: 26px 18px;
+  border: 1.5px dashed var(--line-2);
+  border-radius: 14px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+.g-doldur-bul .db-wait svg { width: 34px; height: 34px; color: var(--ink-2); }
+.g-doldur-bul .db-wait h4 { font-size: 17px; }
+.g-doldur-bul .db-wait p { color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 38ch; }
+
+.g-doldur-bul .db-play-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.g-doldur-bul .db-hint-badge { padding: 8px 12px; border-radius: 10px; font-weight: 800; font-size: 15px; background: #fff; border: 1.5px solid var(--line-2); }
+.g-doldur-bul .db-hint-badge[data-kind="up"] { background: var(--green-soft); border-color: #8fd0b0; color: var(--green); }
+.g-doldur-bul .db-hint-badge[data-kind="down"] { background: var(--red-soft); border-color: #f0b0a8; color: var(--red-deep); }
+.g-doldur-bul .db-hint-badge[data-kind="no"] { background: #f1ece2; }
+
+.g-doldur-bul .db-secret { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 14px; background: var(--ink); color: #fff; }
+.g-doldur-bul .db-secret span { font-size: 13px; opacity: 0.75; }
+.g-doldur-bul .db-secret b { font-size: 34px; font-weight: 900; color: var(--marker); }
+.g-doldur-bul .db-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-doldur-bul .db-stat { border: 1px solid var(--line-2); background: #fff; border-radius: 12px; padding: 10px 12px; }
+.g-doldur-bul .db-stat small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; }
+.g-doldur-bul .db-stat b { font-size: 26px; }
+.g-doldur-bul .db-log-title { font-size: 13px; margin-bottom: 8px; }
+.g-doldur-bul .db-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 250px; overflow: auto; }
+.g-doldur-bul .db-log li { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+.g-doldur-bul .db-log li b { font-size: 17px; }
+.g-doldur-bul .db-log li.up span { color: var(--green); font-weight: 700; }
+.g-doldur-bul .db-log li.down span { color: var(--red); font-weight: 700; }
+.g-doldur-bul .db-log li.latest { border-color: var(--ink-2); animation: fadeUp 0.2s; }
+.g-doldur-bul .db-log li.empty { color: var(--muted); justify-content: center; border-style: dashed; background: transparent; }
+
+.g-doldur-bul .db-reveal { place-items: center; align-content: center; text-align: center; gap: 10px; min-height: 320px; }
+.g-doldur-bul .db-reveal-num {
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  font-size: 66px;
+  font-weight: 900;
+  font-family: var(--display);
+  border: 5px solid var(--red);
+  border-radius: 50% 46% 52% 48%;
+  transform: rotate(-6deg);
+  background: var(--marker-soft);
+  animation: db-circle 0.45s ease-out;
+}
+.g-doldur-bul .db-reveal-num.late { border-color: var(--muted); }
+@keyframes db-circle { from { transform: scale(0.4) rotate(-40deg); opacity: 0; } }
+
+.g-doldur-bul .db-final { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g-doldur-bul .db-fs { border: 1.5px solid var(--line-2); border-radius: 12px; padding: 12px; display: grid; gap: 4px; background: #fff; }
+.g-doldur-bul .db-fs.win { border-color: var(--marker); background: var(--marker-soft); }
+.g-doldur-bul .db-fs span { font-size: 13px; color: var(--muted); }
+.g-doldur-bul .db-fs b { font-size: 26px; }
+.g-doldur-bul .db-fs.me b { color: var(--blue); }
+.g-doldur-bul .db-fs.opp b { color: var(--red); }
+
+@media (max-width: 1180px) {
+  .g-doldur-bul .db-arena { grid-template-columns: 1fr 1fr; }
+  .g-doldur-bul .db-center { grid-column: 1 / -1; order: -1; width: 100%; max-width: 580px; justify-self: center; }
+}
+@media (max-width: 680px) {
+  .g-doldur-bul .db-arena { grid-template-columns: 1fr; gap: 12px; }
+  body:has(.db-board.active) .g-doldur-bul .db-paper.me { order: -2; }
+  .g-doldur-bul .db-center { padding: 14px; }
+  .g-doldur-bul .db-prep-head { flex-direction: column; }
+  .g-doldur-bul .db-ready { width: 100%; }
+  .g-doldur-bul .db-numgrid { gap: 4px; }
+}

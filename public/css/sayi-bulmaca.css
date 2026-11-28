@@ -1,0 +1,133 @@
+/* Sayı Bulmaca */
+.g-sayi-bulmaca .sb-wrap { max-width: 1040px; margin: 0 auto; }
+
+.g-sayi-bulmaca .sb-secret {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  text-align: center;
+  justify-items: center;
+}
+.g-sayi-bulmaca .sb-secret h3 { font-size: 24px; font-weight: 850; }
+.g-sayi-bulmaca .sb-secret p { line-height: 1.5; max-width: 40ch; }
+.g-sayi-bulmaca .sb-row { display: flex; gap: 8px; width: 100%; }
+.g-sayi-bulmaca .sb-row .btn { flex: 1; }
+.g-sayi-bulmaca .sb-secret .btn.primary.done { flex: 2; }
+.g-sayi-bulmaca .sb-ready { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; }
+.g-sayi-bulmaca .sb-ready li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+}
+.g-sayi-bulmaca .sb-ready li.ready { border-color: var(--green-line); background: var(--green-soft); color: var(--green); font-weight: 650; }
+
+/* Rakam kutuları */
+.g-sayi-bulmaca .sb-digits { display: flex; justify-content: center; gap: 8px; }
+.g-sayi-bulmaca .sb-digits span {
+  width: 54px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 850;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid var(--line-2);
+}
+.g-sayi-bulmaca .sb-digits span.full { border-color: var(--ink); }
+.g-sayi-bulmaca .sb-digits span.caret { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+
+/* Tuş takımı */
+.g-sayi-bulmaca .sb-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; max-width: 300px; margin: 0 auto; }
+.g-sayi-bulmaca .sb-pad button {
+  height: 46px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  font-size: 19px;
+  font-weight: 750;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.06s, background 0.12s;
+}
+.g-sayi-bulmaca .sb-pad button:hover:not(:disabled) { background: var(--green-soft); border-color: var(--green-line); }
+.g-sayi-bulmaca .sb-pad button:active:not(:disabled) { transform: scale(0.94); }
+.g-sayi-bulmaca .sb-pad button:disabled { opacity: 0.35; cursor: default; }
+.g-sayi-bulmaca .sb-pad button.fn { font-size: 15px; background: #f6f1e6; }
+
+/* Yarış */
+.g-sayi-bulmaca .sb-race { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.g-sayi-bulmaca .sb-col { padding: 18px; display: grid; gap: 14px; }
+.g-sayi-bulmaca .sb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.g-sayi-bulmaca .sb-head h3 { font-size: 19px; font-weight: 850; margin-top: 2px; }
+.g-sayi-bulmaca .sb-count { font-size: 13px; font-weight: 700; color: var(--muted); padding: 4px 9px; border-radius: 8px; background: #f1ece2; white-space: nowrap; }
+.g-sayi-bulmaca .sb-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+}
+.g-sayi-bulmaca .sb-target span { font-size: 13px; opacity: 0.75; }
+.g-sayi-bulmaca .sb-target b { font-family: var(--mono); font-size: 24px; letter-spacing: 0.25em; color: var(--marker); }
+.g-sayi-bulmaca .sb-target.mine { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); }
+.g-sayi-bulmaca .sb-target.mine span { opacity: 1; }
+.g-sayi-bulmaca .sb-target.mine b { color: var(--green); }
+.g-sayi-bulmaca .sb-input { display: grid; gap: 10px; }
+
+/* Not defteri */
+.g-sayi-bulmaca .sb-notes { border-top: 1px dashed var(--line-2); padding-top: 12px; }
+.g-sayi-bulmaca .sb-note-row { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+.g-sayi-bulmaca .sb-note-row button {
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-2);
+  background: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+}
+.g-sayi-bulmaca .sb-note-row button.no { color: #b8af9e; text-decoration: line-through 2px var(--red); background: #f6f1e6; }
+.g-sayi-bulmaca .sb-note-row button.yes { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+/* Tahmin listesi */
+.g-sayi-bulmaca .sb-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 420px; overflow: auto; }
+.g-sayi-bulmaca .sb-log li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.g-sayi-bulmaca .sb-log li.latest { border-color: var(--ink-2); animation: fadeUp 0.2s; }
+.g-sayi-bulmaca .sb-log li.empty { justify-content: center; color: var(--muted); border-style: dashed; background: transparent; }
+.g-sayi-bulmaca .sb-n { font-size: 12px; color: var(--muted); font-weight: 700; min-width: 26px; }
+.g-sayi-bulmaca .sb-val { font-family: var(--mono); font-size: 20px; font-weight: 800; letter-spacing: 0.12em; }
+.g-sayi-bulmaca .sb-val i { font-style: normal; }
+.g-sayi-bulmaca .sb-val i.no { color: #c3baa9; text-decoration: line-through 2px var(--red); }
+.g-sayi-bulmaca .sb-val i.yes { color: var(--green); }
+.g-sayi-bulmaca .sb-fb { margin-left: auto; display: flex; gap: 6px; }
+.g-sayi-bulmaca .sb-fb b { padding: 3px 9px; border-radius: 999px; font-size: 14px; color: #fff; }
+.g-sayi-bulmaca .sb-fb .plus { background: var(--green); }
+.g-sayi-bulmaca .sb-fb .minus { background: var(--orange); }
+.g-sayi-bulmaca .sb-fb .zero { background: #b8af9e; }
+.g-sayi-bulmaca .sb-fb .win { background: var(--marker); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .g-sayi-bulmaca .sb-race { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .g-sayi-bulmaca .sb-digits span { width: 46px; height: 58px; font-size: 28px; }
+}
