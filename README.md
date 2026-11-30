@@ -1,5 +1,11 @@
 # Kâğıt Kalem
 
+> **EN:** Real-time multiplayer paper-and-pencil games in the browser: 12 games, no sign-up, share a room link and play.
+> Node.js + WebSocket (`ws`) with server-authoritative rules: every move is validated on the server, and each player only
+> receives their own filtered view, so hidden information (ships, secret numbers, the spy's identity) never reaches other
+> clients. Games are plug-in modules (`create` / `action` / `view`) on top of a shared core for rooms, lobby, reconnection,
+> spectators, rematches and chat. Single dependency, no framework.
+
 Arkadaşlarla tarayıcıda oynanan kâğıt-kalem oyunları. Üyelik yok, indirme yok: oyunu seç, oda kur, linki gönder.
 
 ## Oyunlar
